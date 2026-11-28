@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#053b23">
+<title>ইনভয়েস মেকার</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Noto Sans Bengali',sans-serif;background:#eef5ef;color:#16281d;padding-bottom:90px}
+.top{background:#053b23;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top h1{font-size:17px;font-weight:600;flex:1}
+.top button{background:#a7d800;color:#053b23;border:0;border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(5,59,35,.08)}
+.card h2{font-size:15px;color:#053b23;margin-bottom:10px;font-weight:600}
+label{display:block;font-size:12px;color:#4b6455;margin:8px 0 3px;font-weight:500}
+input,textarea,select{width:100%;border:1.5px solid #cfe0d2;border-radius:10px;padding:10px;font:14px 'Poppins','Noto Sans Bengali',sans-serif;background:#fafdfa;color:#16281d}
+input:focus,textarea:focus{outline:none;border-color:#7cb518}
+textarea{resize:vertical;min-height:60px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#f3f9f1;border-radius:12px;padding:10px;margin-bottom:8px;position:relative}
+.item .g3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item .del{position:absolute;top:6px;right:6px;background:#fde8e8;color:#c0392b;border:0;border-radius:8px;width:28px;height:28px;font-size:16px}
+.add{width:100%;background:#e6f4d3;color:#053b23;border:1.5px dashed #7cb518;border-radius:12px;padding:11px;font-weight:600;font-size:14px;font-family:inherit}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -3px 14px rgba(0,0,0,.12);z-index:20}
+.bar button{flex:1;border:0;border-radius:12px;padding:13px;font-weight:600;font-size:15px;font-family:inherit}
+.b1{background:#053b23;color:#fff}.b2{background:#a7d800;color:#053b23}.b3{background:#e8f0ea;color:#053b23}
+#set{display:none}
+#set.open{display:block}
+.hint{font-size:11px;color:#6b8271;margin-top:4px}
+.prevbox{overflow:hidden;border-radius:12px;background:#dfe9e2}
+#scaler{transform-origin:top left;width:794px}
+
+/* ===== Invoice ===== */
+#inv{width:794px;min-height:1123px;background:#fff;font-family:'Poppins','Noto Sans Bengali',sans-serif;color:#16281d;position:relative;display:flex;flex-direction:column;--p:#053b23;--a:#a7d800}
+.ih{background:var(--p);height:190px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;position:relative}
+.ih img{height:112px;max-width:400px;object-fit:contain}
+.ih .t{font-size:52px;font-weight:600;color:#fff;letter-spacing:3px;line-height:1}
+.ih .t small{display:block;font-size:13px;letter-spacing:1px;font-weight:400;color:var(--a);margin-top:6px;text-align:right}
+.stripe{height:12px;background:var(--a)}
+.mid{display:flex;justify-content:space-between;padding:30px 40px 18px}
+.mid h4{font-size:13px;color:var(--p);font-weight:600;margin-bottom:4px}
+.mid .nm{font-size:19px;font-weight:600}
+.mid p{font-size:12.5px;color:#4b5a50;line-height:1.5;white-space:pre-line}
+.mid .r{text-align:right;font-size:13px;line-height:1.9}
+.mid .r b{color:var(--p);font-weight:600;margin-right:10px}
+.tb{margin:0 40px;border:1.5px solid #dbe6dd;border-radius:8px;overflow:hidden;min-height:330px}
+.tb table{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{background:var(--p);color:#fff;font-weight:500;padding:12px 10px;text-align:left}
+.tb th:nth-child(n+3),.tb td:nth-child(n+3){text-align:right}
+.tb td{padding:11px 10px}
+.tb tr:nth-child(even) td{background:#f1f7ee}
+.tb th:first-child,.tb td:first-child{width:50px;padding-left:16px}
+.bt{display:flex;justify-content:space-between;padding:20px 40px 0;gap:30px}
+.bt .l{flex:1;font-size:12px;line-height:1.55}
+.bt .l h5{font-size:13px;color:var(--p);margin:12px 0 3px;font-weight:600}
+.bt .l .ty{font-size:15px;font-weight:600;color:var(--p)}
+.bt .l p{white-space:pre-line;color:#4b5a50}
+.tot{width:290px;font-size:13px}
+.tot div{display:flex;justify-content:space-between;padding:5px 12px}
+.tot .gt{background:var(--a);color:var(--p);font-weight:700;font-size:16px;padding:11px 12px;margin-top:6px;border-radius:6px}
+.tot .due{background:var(--p);color:#fff;font-weight:600;padding:9px 12px;margin-top:6px;border-radius:6px}
+.sp{flex:1;min-height:30px}
+.sign{display:flex;justify-content:flex-end;padding:0 40px 8px}
+.sign div{border-top:1.5px solid var(--p);padding-top:5px;font-size:12px;width:180px;text-align:center;color:var(--p);font-weight:500}
+.ft{background:var(--p);color:#fff;font-size:12px;padding:14px 40px;display:flex;justify-content:space-between;gap:16px;border-top:6px solid var(--a)}
+.ft span{white-space:pre-line}
+
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff;padding:0}
+ .top,.wrap>.card,.bar,.hide-print{display:none!important}
+ .wrap{padding:0;max-width:none}
+ .prevbox{overflow:visible;background:none;border-radius:0}
+ #scaler{transform:none!important;width:794px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="top"><h1 id="appname">ইনভয়েস মেকার</h1><button onclick="toggleSet()">⚙ সেটিংস</button></div>
+
+<div class="wrap">
+
+<div class="card" id="set">
+ <h2>ব্যবসার তথ্য ও সাজসজ্জা</h2>
+ <div class="g2">
+  <div><label>ব্যবসার ট্যাগলাইন (ইনভয়েসের ডানে)</label><input id="s_tag"></div>
+  <div><label>ফোন নম্বর</label><input id="s_phone"></div>
+ </div>
+ <label>ঠিকানা</label><input id="s_addr">
+ <label>ওয়েবসাইট / ফেসবুক পেজ</label><input id="s_web">
+ <label>ধন্যবাদ বার্তা</label><input id="s_thanks">
+ <label>শর্তাবলি (Terms)</label><textarea id="s_terms"></textarea>
+ <label>পেমেন্ট তথ্য (বিকাশ / ব্যাংক)</label><textarea id="s_pay"></textarea>
+ <div class="g2">
+  <div><label>টাকার চিহ্ন</label><input id="s_cur"></div>
+  <div><label>ট্যাক্স / ভ্যাট %</label><input id="s_tax" type="number" step="0.01"></div>
+  <div><label>স্বাক্ষরের লেখা</label><input id="s_sign"></div>
+  <div><label>ইনভয়েস নম্বরের শুরু</label><input id="s_pre"></div>
+  <div><label>মূল রং</label><input id="s_c1" type="color" style="height:44px;padding:3px"></div>
+  <div><label>হাইলাইট রং</label><input id="s_c2" type="color" style="height:44px;padding:3px"></div>
+ </div>
+ <label>লোগো বদলান</label><input id="s_logo" type="file" accept="image/*">
+ <p class="hint">লোগো বদলালে আগেরটা আর থাকবে না। ছবি PNG হলে ভালো।</p>
+ <div style="display:flex;gap:8px;margin-top:12px">
+  <button class="b1" style="flex:1;border:0;border-radius:10px;padding:11px;font-weight:600;font-size:14px;font-family:inherit" onclick="toggleSet()">হয়েছে</button>
+  <button style="background:#fde8e8;color:#c0392b;border:0;border-radius:10px;padding:11px 14px;font-weight:600;font-size:13px;font-family:inherit" onclick="resetAll()">সব রিসেট</button>
+ </div>
+</div>
+
+<div class="card">
+ <h2>কাস্টমার</h2>
+ <label>নাম</label><input id="c_name">
+ <div class="g2">
+  <div><label>ফোন</label><input id="c_phone"></div>
+  <div><label>তারিখ</label><input id="c_date" type="date"></div>
+ </div>
+ <label>ঠিকানা</label><input id="c_addr">
+ <label>ইনভয়েস নম্বর</label><input id="c_no">
+</div>
+
+<div class="card">
+ <h2>পণ্য</h2>
+ <div id="items"></div>
+ <button class="add" onclick="addItem()">+ নতুন পণ্য যোগ করুন</button>
+ <div class="g2" style="margin-top:6px">
+  <div><label>ডিসকাউন্ট (টাকা)</label><input id="c_disc" type="number" min="0"></div>
+  <div><label>ডেলিভারি চার্জ</label><input id="c_ship" type="number" min="0"></div>
+ </div>
+ <label>জমা (অগ্রিম / পরিশোধ)</label><input id="c_paid" type="number" min="0">
+</div>
+
+<div class="prevbox" id="pb"><div id="scaler">
+<div id="inv">
+ <div class="ih"><img id="v_logo" alt=""><div class="t">INVOICE<small id="v_tag"></small></div></div>
+ <div class="stripe"></div>
+ <div class="mid">
+  <div><h4>Invoice to:</h4><div class="nm" id="v_name"></div><p id="v_cphone"></p><p id="v_caddr"></p></div>
+  <div class="r"><div><b>Invoice#</b><span id="v_no"></span></div><div><b>Date</b><span id="v_date"></span></div></div>
+ </div>
+ <div class="tb"><table><thead><tr><th>SL.</th><th>Item Description</th><th>Price</th><th>Qty.</th><th>Total</th></tr></thead><tbody id="v_rows"></tbody></table></div>
+ <div class="bt">
+  <div class="l">
+   <div class="ty" id="v_thanks"></div>
+   <div id="v_termsw"><h5>Terms &amp; Conditions</h5><p id="v_terms"></p></div>
+   <div id="v_payw"><h5>Payment Info</h5><p id="v_pay"></p></div>
+  </div>
+  <div class="tot" id="v_tot"></div>
+ </div>
+ <div class="sp"></div>
+ <div class="sign"><div id="v_sign"></div></div>
+ <div class="ft"><span id="v_fphone"></span><span id="v_faddr"></span><span id="v_fweb"></span></div>
+</div>
+</div></div>
+</div>
+
+<div class="bar">
+ <button class="b3" onclick="newInv()">নতুন</button>
+ <button class="b1" onclick="printInv()">প্রিন্ট</button>
+ <button class="b2" onclick="saveJpg()">JPG সেভ</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DEF={tag:'Indoor Plant Nursery',phone:'',addr:'',web:'',thanks:'Thank you for your business',terms:'বিক্রিত গাছ ফেরত বা পরিবর্তনযোগ্য নয়।',pay:'',cur:'৳',tax:0,sign:'Authorised Sign',pre:'GB-',c1:'#053b23',c2:'#a7d800',logo:'logo.png',next:1};
+let S=load('gb_set',DEF); let D=load('gb_draft',null);
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v?Object.assign({},d&&typeof d==='object'&&!Array.isArray(d)?d:{},v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const SK=['tag','phone','addr','web','thanks','terms','pay','cur','tax','sign','pre','c1','c2'];
+const pad=n=>String(n).padStart(4,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function blank(){return{name:'',phone:'',addr:'',date:today(),no:S.pre+pad(S.next),disc:'',ship:'',paid:'',items:[{d:'',p:'',q:'1'}]}}
+if(!D)D=blank();
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const money=n=>S.cur+' '+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const fdate=s=>{if(!s)return'';const [y,m,d]=s.split('-');return d+' / '+m+' / '+y};
+
+function renderItems(){
+ $('items').innerHTML=D.items.map((it,i)=>`<div class="item"><button class="del" onclick="delItem(${i})">×</button>
+ <label>পণ্যের নাম</label><input value="${esc(it.d)}" oninput="D.items[${i}].d=this.value;upd()">
+ <div class="g3"><div><label>দাম</label><input type="number" min="0" value="${esc(it.p)}" oninput="D.items[${i}].p=this.value;upd()"></div>
+ <div><label>পরিমাণ</label><input type="number" min="0" value="${esc(it.q)}" oninput="D.items[${i}].q=this.value;upd()"></div></div></div>`).join('');
+}
+function addItem(){D.items.push({d:'',p:'',q:'1'});renderItems();upd();const a=$('items').querySelectorAll('.item');a[a.length-1].querySelector('input').focus()}
+function delItem(i){D.items.splice(i,1);if(!D.items.length)D.items.push({d:'',p:'',q:'1'});renderItems();upd()}
+
+function fillForm(){
+ SK.forEach(k=>$('s_'+k).value=S[k]);
+ $('c_name').value=D.name;$('c_phone').value=D.phone;$('c_addr').value=D.addr;$('c_date').value=D.date;$('c_no').value=D.no;
+ $('c_disc').value=D.disc;$('c_ship').value=D.ship;$('c_paid').value=D.paid;renderItems();
+}
+['name','phone','addr','date','no','disc','ship','paid'].forEach(k=>$('c_'+k).addEventListener('input',e=>{D[k]=e.target.value;upd()}));
+SK.forEach(k=>$('s_'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='tax'||k==='cur'||k==='pre'){}upd()}));
+$('s_logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.logo=r.result;upd()};r.readAsDataURL(f)});
+
+function upd(){
+ const inv=$('inv');inv.style.setProperty('--p',S.c1);inv.style.setProperty('--a',S.c2);
+ $('v_logo').src=S.logo;
+ $('v_tag').textContent=S.tag;
+ $('v_name').textContent=D.name;$('v_cphone').textContent=D.phone;$('v_caddr').textContent=D.addr;
+ $('v_no').textContent=D.no;$('v_date').textContent=fdate(D.date);
+ let sub=0,rows='',n=0;
+ D.items.forEach(it=>{const p=parseFloat(it.p)||0,q=parseFloat(it.q)||0;if(!it.d&&!p)return;n++;const t=p*q;sub+=t;
+  rows+=`<tr><td>${n}</td><td>${esc(it.d)}</td><td>${money(p)}</td><td>${q}</td><td>${money(t)}</td></tr>`});
+ $('v_rows').innerHTML=rows;
+ const disc=parseFloat(D.disc)||0,ship=parseFloat(D.ship)||0,paid=parseFloat(D.paid)||0,tr=parseFloat(S.tax)||0;
+ const tax=(sub-disc)*tr/100,total=sub-disc+tax+ship,due=total-paid;
+ let h=`<div><span>Sub Total:</span><span>${money(sub)}</span></div>`;
+ if(disc)h+=`<div><span>Discount:</span><span>- ${money(disc)}</span></div>`;
+ if(tr)h+=`<div><span>Tax (${tr}%):</span><span>${money(tax)}</span></div>`;
+ if(ship)h+=`<div><span>Delivery:</span><span>${money(ship)}</span></div>`;
+ h+=`<div class="gt"><span>Total:</span><span>${money(total)}</span></div>`;
+ if(paid)h+=`<div><span>Paid:</span><span>${money(paid)}</span></div><div class="due"><span>Due:</span><span>${money(due)}</span></div>`;
+ $('v_tot').innerHTML=h;
+ $('v_thanks').textContent=S.thanks;
+ $('v_terms').textContent=S.terms;$('v_termsw').style.display=S.terms?'':'none';
+ $('v_pay').textContent=S.pay;$('v_payw').style.display=S.pay?'':'none';
+ $('v_sign').textContent=S.sign;
+ $('v_fphone').textContent=S.phone;$('v_faddr').textContent=S.addr;$('v_fweb').textContent=S.web;
+ save('gb_set',S);save('gb_draft',D);fit();
+}
+function fit(){
+ const w=$('pb').clientWidth,s=Math.min(1,w/794);
+ $('scaler').style.transform='scale('+s+')';
+ $('pb').style.height=($('inv').offsetHeight*s)+'px';
+}
+window.addEventListener('resize',fit);
+function toggleSet(){$('set').classList.toggle('open');if($('set').classList.contains('open'))window.scrollTo({top:0,behavior:'smooth'})}
+function newInv(){if(!confirm('নতুন ইনভয়েস শুরু করবেন? বর্তমান লেখা মুছে যাবে।'))return;S.next=(parseInt(S.next)||1)+1;D=blank();fillForm();upd();window.scrollTo({top:0,behavior:'smooth'})}
+function resetAll(){if(!confirm('সব সেটিংস প্রথম অবস্থায় ফিরবে। নিশ্চিত?'))return;localStorage.removeItem('gb_set');localStorage.removeItem('gb_draft');location.reload()}
+function printInv(){window.print()}
+async function saveJpg(){
+ const btn=document.querySelector('.b2');btn.textContent='অপেক্ষা করুন...';
+ try{
+  if(document.fonts)await document.fonts.ready;
+  const c=await html2canvas($('inv'),{scale:2,backgroundColor:'#ffffff',useCORS:true,onclone:d=>{const sc=d.getElementById('scaler');sc.style.transform='none';d.getElementById('pb').style.height='auto'}});
+  c.toBlob(b=>{const a=document.createElement('a');const nm=(D.name||'customer').replace(/[^\w\u0980-\u09FF]+/g,'_');
+   a.href=URL.createObjectURL(b);a.download='Invoice_'+D.no+'_'+nm+'.jpg';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),4000);btn.textContent='JPG সেভ';},'image/jpeg',0.95);
+ }catch(e){btn.textContent='JPG সেভ';alert('JPG বানানো যায়নি। ইন্টারনেট চালু আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।')}
+}
+fillForm();upd();
+</script>
+</body>
+</html>

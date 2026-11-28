@@ -149,6 +149,56 @@ textarea{resize:vertical;min-height:60px}
  <div class="g2">
   <div><label>ফোন</label><input id="c_phone"></div>
   <div><label>তারিখ</label><div class="seg"><button id="dm_auto" onclick="setDm('auto')">অটো (আজ)</button><button id="dm_custom" onclick="setDm('custom')">নিজে লিখব</button></div></div>
+ </div>
+ <div id="f_dt"><label>তারিখ লিখুন</label><input id="c_dtext"></div>
+ <label>ঠিকানা</label><input id="c_addr">
+ <label>ইনভয়েস নম্বর</label><input id="c_no">
+</div>
+
+<div class="card">
+ <h2>পণ্য</h2>
+ <div id="items"></div>
+ <button class="add" onclick="addItem()">+ নতুন পণ্য যোগ করুন</button>
+ <div class="g2" style="margin-top:6px">
+  <div><label>ডিসকাউন্ট (টাকা)</label><input id="c_disc" type="number" min="0"></div>
+  <div><label>ডেলিভারি চার্জ</label><input id="c_ship" type="number" min="0"></div>
+ </div>
+</div>
+
+<div class="card">
+ <h2>পেমেন্ট</h2>
+ <div class="seg"><button id="st_paid" onclick="setStatus('paid')">Paid (পরিশোধিত)</button><button id="st_unpaid" class="un" onclick="setStatus('unpaid')">Unpaid (বাকি)</button></div>
+ <div id="f_adv"><label>অগ্রিম জমা (টাকা)</label><input id="c_paid" type="number" min="0"></div>
+ <label>পেমেন্টের মাধ্যম</label>
+ <select id="c_method"><option value="cash">Cash (নগদ টাকা)</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="bank">Bank</option></select>
+ <div id="f_bank"><label>ব্যাংকের নাম</label><input id="c_bank"></div>
+ <label>ট্রানজেকশন আইডি (ঐচ্ছিক)</label><input id="c_trx">
+ <p class="hint">Paid বেছে নিলে ইনভয়েসে PAID সিল বসবে। Unpaid হলে UNPAID সিল থাকবে। অগ্রিম দিলে মাধ্যমসহ দেখাবে ও বাকি হিসাব হবে।</p>
+</div>
+
+<div class="prevbox" id="pb"><div id="scaler">
+<div id="inv">
+ <div class="ih">
+  <svg class="deco" width="360" height="176" viewBox="0 0 360 176" fill="none" stroke="#a7d800" stroke-opacity=".28" stroke-width="1.6"><path d="M360 6C290 10 232 52 214 128 288 126 346 84 360 6Z"/><path d="M360 6C312 50 262 92 214 128"/><path d="M296 -4C246 8 206 44 196 96 246 92 286 52 296 -4Z"/><path d="M296 -4C262 30 226 62 196 96"/><circle cx="330" cy="150" r="46" stroke-opacity=".14"/></svg>
+  <img id="v_logo" alt="">
+  <div class="t"><b>INVOICE</b><i></i><span id="v_addr"></span><span id="v_ph"></span><span id="v_em"></span></div>
+ </div>
+ <div class="mc">
+  <div class="bill"><small>INVOICE TO</small><div class="nm" id="v_name"></div><p id="v_cphone"></p><p id="v_caddr"></p></div>
+  <div class="mi"><small>INVOICE NO</small><b id="v_no"></b></div>
+  <div class="mi"><small>DATE</small><b id="v_date"></b></div>
+  <div class="mi"><small>STATUS</small><span><span class="chip" id="v_chip"></span></span></div>
+ </div>
+ <div class="tb"><table><thead><tr><th>SL.</th><th>Item Description</th><th>Price</th><th>Qty.</th><th>Total</th></tr></thead><tbody id="v_rows"></tbody></table></div>
+ <div class="bt">
+  <div class="l">
+   <div class="bx" id="v_pmw"><h5>Payment Method</h5><div class="pm" id="v_pm"></div></div>
+   <div class="bx" id="v_termsw"><h5>Terms &amp; Conditions</h5><p id="v_terms"></p></div>
+   <div class="bx" id="v_payw"><h5>Payment Info</h5><p id="v_pay"></p></div>
+  </div>
+  <div class="tot" id="v_tot"></div>
+ </div>
+ <div class="foot"><div id="v_seal"></div><div class="sign"><div id="v_sign"></div></div></div>
  <div class="sp"></div>
  <div class="ft"><span id="v_thanks"></span><br><b id="v_fweb"></b></div>
 </div>

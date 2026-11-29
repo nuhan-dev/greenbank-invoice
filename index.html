@@ -309,7 +309,7 @@ function upd(){
  $('dt_tk').classList.toggle('on',!isPct);$('dt_pct').classList.toggle('on',isPct);$('st_paid').classList.toggle('on',isPaid);$('st_unpaid').classList.toggle('on',!isPaid);
  $('f_adv').style.display=isPaid?'none':'';$('f_bank').style.display=D.method==='bank'?'':'none';
  const ch=$('v_chip');ch.textContent=isPaid?'PAID':'UNPAID';ch.className='chip'+(isPaid?'':' un');
- $('v_seal').innerHTML=isPaid?`<img class="stamp" style="width:200px;transform:rotate(-6deg)" src="${STAMP.paid}">`:`<img class="stamp" style="width:160px" src="${STAMP.un}">`;
+ $('v_seal').innerHTML=isPaid?`<img class="stamp" style="width:200px;transform:rotate(-6deg)" src="${STAMP.paid}">`:`<img class="stamp" style="width:125px" src="${STAMP.un}">`;
  const showPm=isPaid||adv>0;$('v_pmw').style.display=showPm?'':'none';
  $('v_pm').innerHTML=showPm?badge(D.method)+(D.trx?`<span>Trx ID: ${esc(D.trx)}</span>`:''):'';
  $('v_thanks').textContent=S.thanks;

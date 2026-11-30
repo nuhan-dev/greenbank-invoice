@@ -246,11 +246,10 @@ let S=load('gb_set2',DEF); let D=load('gb_draft2',null);
 const SYNC=(typeof SYNC_URL==='string'?SYNC_URL:'').trim();
 const numOf=x=>{const m=String(x||'').match(/(\d+)\D*$/);return m?parseInt(m[1],10):null};
 const padLike=(n,ref)=>String(n).padStart(Math.max(4,String(n).length),'0');
-async function sync(action,n){if(!SYNC)return null;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),7000);const r=await fetch(SYNC+(SYNC.includes('?')?'&':'?')+'action='+action+(n!=null?'&n='+n:'')+'&_='+Date.now(),{signal:ctl.signal});clearTimeout(t);const j=await r.json();return j&&j.ok?j:null}catch(e){return null}}
+async function sync(action,n){if(!SYNC)return null;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000);const r=await fetch(SYNC+(SYNC.includes('?')?'&':'?')+'action='+action+(n!=null?'&n='+n:'')+'&_='+Date.now(),{signal:ctl.signal});clearTimeout(t);const j=await r.json();return j&&j.ok?j:null}catch(e){return null}}
 function setPill(st){const p=$('sync_pill');p.className='pill '+st;p.textContent={off:'সিঙ্ক বন্ধ',busy:'সিঙ্ক হচ্ছে…',ok:'সিঙ্ক হয়েছে',fail:'সিঙ্ক হয়নি'}[st]}
 async function refreshNo(){if(!SYNC){setPill('off');return false}setPill('busy');
- const j=await sync('peek');if(!j){setPill('fail');return false}const loc=numOf(S.last)||0;let top=j.last;
- if(loc>j.last){await sync('raise',loc);top=loc}
+ const loc=numOf(S.last)||0;const j=await sync('raise',loc);if(!j){setPill('fail');return false}const top=j.last;
  S.last=padLike(top);save('gb_set2',S);
  const cur=numOf(D.no);
  if(D.res!==D.no&&(cur==null||cur<=top)&&D.no!==nextNo()){D.no=nextNo();fillForm();upd()}

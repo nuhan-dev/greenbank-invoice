@@ -13,6 +13,11 @@ body{font-family:'Poppins','Noto Sans Bengali',sans-serif;background:#eef5ef;col
 .top{background:#053b23;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .top h1{font-size:17px;font-weight:600;flex:1}
 .top button{background:#a7d800;color:#053b23;border:0;border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit}
+.top .pill{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px 7px 10px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.top .pill::before{content:'';width:9px;height:9px;border-radius:50%;background:#9aa59e;flex-shrink:0}
+.top .pill.ok::before{background:#5be37d}
+.top .pill.busy::before{background:#ffc83d}
+.top .pill.fail::before{background:#ff6b6b}
 .wrap{max-width:860px;margin:0 auto;padding:12px}
 .card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(5,59,35,.08)}
 .card h2{font-size:15px;color:#053b23;margin-bottom:10px;font-weight:600}
@@ -120,7 +125,7 @@ textarea{resize:vertical;min-height:60px}
 </style>
 </head>
 <body>
-<div class="top"><h1 id="appname">ইনভয়েস মেকার</h1><button onclick="toggleSet()">⚙ সেটিংস</button></div>
+<div class="top"><h1 id="appname">ইনভয়েস মেকার</h1><button id="sync_pill" class="pill off" onclick="syncNow()">সিঙ্ক বন্ধ</button><button onclick="toggleSet()">⚙ সেটিংস</button></div>
 
 <div class="wrap">
 
@@ -242,13 +247,19 @@ const SYNC=(typeof SYNC_URL==='string'?SYNC_URL:'').trim();
 const numOf=x=>{const m=String(x||'').match(/(\d+)\D*$/);return m?parseInt(m[1],10):null};
 const padLike=(n,ref)=>String(n).padStart(String(ref||'').replace(/\D/g,'').length||4,'0');
 async function sync(action,n){if(!SYNC)return null;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),7000);const r=await fetch(SYNC+(SYNC.includes('?')?'&':'?')+'action='+action+(n!=null?'&n='+n:'')+'&_='+Date.now(),{signal:ctl.signal});clearTimeout(t);const j=await r.json();return j&&j.ok?j:null}catch(e){return null}}
-async function refreshNo(){const j=await sync('peek');if(!j)return;const loc=numOf(S.last)||0;
+function setPill(st){const p=$('sync_pill');p.className='pill '+st;p.textContent={off:'সিঙ্ক বন্ধ',busy:'সিঙ্ক হচ্ছে…',ok:'সিঙ্ক হয়েছে',fail:'সিঙ্ক হয়নি'}[st]}
+async function refreshNo(){if(!SYNC){setPill('off');return false}setPill('busy');
+ const j=await sync('peek');if(!j){setPill('fail');return false}const loc=numOf(S.last)||0;
  if(loc>j.last)await sync('raise',loc);else S.last=padLike(j.last,S.last);
  save('gb_set2',S);
- if(!D.name&&!D.phone&&!D.addr&&D.items.every(i=>!i.d&&!i.p)){D.no=nextNo();fillForm();upd()}}
+ if(!D.name&&!D.phone&&!D.addr&&D.items.every(i=>!i.d&&!i.p)){D.no=nextNo();fillForm();upd()}
+ setPill('ok');return true}
+async function syncNow(){if(!SYNC){showToast('সিঙ্ক চালু নেই। sync-config.js ফাইলে Apps Script URL বসাতে হবে।',false);return}
+ const ok=await refreshNo();showToast(ok?'সিঙ্ক হয়েছে। এখনকার নম্বর: '+D.no:'সিঙ্ক হয়নি। ইন্টারনেট বা URL ঠিক আছে কি না দেখুন।',false)}
 async function reserveNo(){const n=numOf(D.no);if(n==null||!SYNC||D.res===D.no)return;
  const j=await sync('reserve',n);
- if(!j){showToast('ইন্টারনেট নেই বা সংযোগ হয়নি, তাই এই ডিভাইসের নম্বরই ব্যবহার হলো',false);return}
+ if(!j){setPill('fail');showToast('ইন্টারনেট নেই বা সংযোগ হয়নি, তাই এই ডিভাইসের নম্বরই ব্যবহার হলো',false);return}
+ setPill('ok');
  if(j.no!==n)D.no=String(D.no).replace(/(\d+)(\D*)$/,(m,d,t)=>padLike(j.no,d)+t);
  D.res=D.no;fillForm();upd()}
 function showToast(t,undo){$('toast_t').textContent=t;$('toast').querySelector('button').style.display=undo?'':'none';$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),12000)}

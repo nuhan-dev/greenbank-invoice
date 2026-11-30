@@ -60,7 +60,7 @@ textarea{resize:vertical;min-height:60px}
 .mc .mi b{font-size:13px;font-weight:600;color:var(--p)}
 .chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 12px;border-radius:20px;color:#fff;background:var(--p)}
 .chip.un{background:#c0392b}
-.tb{margin:0 40px;border-radius:12px;overflow:hidden;min-height:205px;border:1px solid #dbe9d3;background:#fff}
+.tb{margin:0 40px;border-radius:12px;overflow:hidden;min-height:205px;flex:1 0 auto;border:1px solid #dbe9d3;background:#fff}
 .tb table{width:100%;border-collapse:collapse;font-size:12.5px}
 .tb th{background:var(--p);color:#fff;font-weight:500;padding:11px 10px;text-align:left;font-size:12px}
 .tb th:nth-child(n+3),.tb td:nth-child(n+3){text-align:right}
@@ -90,8 +90,8 @@ textarea{resize:vertical;min-height:60px}
 .tot .due{background:var(--p);color:#fff;font-weight:600;padding:9px 16px;margin:6px 8px 2px;border-radius:10px}
 .tot .pd{color:var(--p);font-weight:600}
 .stamp{display:block}
-.foot{display:flex;justify-content:space-between;align-items:flex-end;padding:0 40px 18px;margin-top:10px}
-.sp{flex:1;min-height:20px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;padding:0 40px 18px;margin-top:14px}
+.sp{flex:0 0 auto;min-height:6px}
 .sign{display:flex;flex-direction:column;align-items:center}
 .sign img{display:none;max-height:190px;max-width:236px;object-fit:contain;margin-bottom:-4px;position:relative;z-index:2}
 .sign #v_signname{margin-top:5px;text-align:center;font-size:10.5px;line-height:1.45;color:#4b5a50}
@@ -354,12 +354,19 @@ function advance(){
 function undoAdv(){if(!snap)return;D=snap.D;S.last=snap.last;snap=null;fillForm();upd();$('toast').classList.remove('show')}
 async function printInv(){await reserveNo();afterP=true;window.print()}
 window.addEventListener('afterprint',()=>{if(afterP){afterP=false;advance()}});
+function trimEdges(c){
+ const x=c.getContext('2d'),w=c.width,h=c.height;
+ const light=y=>{const d=x.getImageData(0,y,w,1).data;for(let i=0;i<d.length;i+=16){if(d[i]<225||d[i+1]<225||d[i+2]<225)return false}return true};
+ let t=0,b=h-1;while(t<h/6&&light(t))t++;while(b>h*5/6&&light(b))b--;
+ if(!t&&b===h-1)return c;
+ const o=document.createElement('canvas');o.width=w;o.height=b-t+1;o.getContext('2d').drawImage(c,0,t,w,o.height,0,0,w,o.height);return o}
 async function saveJpg(){
  const btn=document.querySelector('.b2');btn.textContent='অপেক্ষা করুন...';
  try{
   await reserveNo();
   if(document.fonts)await document.fonts.ready;
-  const c=await html2canvas($('inv'),{scale:2,backgroundColor:'#ffffff',useCORS:true,onclone:d=>{const sc=d.getElementById('scaler');sc.style.transform='none';d.getElementById('pb').style.height='auto'}});
+  const c0=await html2canvas($('inv'),{scale:2,backgroundColor:'#ffffff',useCORS:true,windowWidth:900,scrollX:0,scrollY:0,onclone:d=>{const iv=d.getElementById('inv');d.body.innerHTML='';d.body.style.cssText='margin:0;padding:0;background:#fff';iv.style.margin='0';d.body.appendChild(iv)}});
+  const c=trimEdges(c0);
   c.toBlob(b=>{const a=document.createElement('a');const nm=(D.name||'customer').replace(/[^\w\u0980-\u09FF]+/g,'_');
    a.href=URL.createObjectURL(b);a.download='Invoice_'+D.no+'_'+nm+'.jpg';document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(a.href),4000);btn.textContent='JPG সেভ';advance();},'image/jpeg',0.95);

@@ -114,6 +114,10 @@ textarea{resize:vertical;min-height:60px}
 .ft{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;font-size:12px;padding:13px 40px;text-align:center;border-top:5px solid var(--a)}
 .ft b{font-weight:500;color:var(--a)}
 
+#inv.f1 .tb td{padding-top:7px;padding-bottom:7px}
+#inv.f2 .tb td{padding-top:5px;padding-bottom:5px}#inv.f2 .tb th{padding-top:8px;padding-bottom:8px}#inv.f2 .tb table{font-size:12px}
+#inv.f3 .tb td{padding-top:4px;padding-bottom:4px}#inv.f3 .tb th{padding-top:7px;padding-bottom:7px;font-size:11px}#inv.f3 .tb table{font-size:11.5px}#inv.f3 .bt .l #v_terms{font-size:10.5px;line-height:1.4}
+#inv.f4 .tb td{padding-top:3px;padding-bottom:3px}#inv.f4 .tb table{font-size:11px}#inv.f4 .bt{padding-top:12px}#inv.f4 .bt .l .bx{margin-bottom:7px}#inv.f4 .bt .l #v_terms{font-size:10px;line-height:1.35}
 @media print{
  @page{size:A4;margin:0}
  body{background:#fff;padding:0}
@@ -347,7 +351,12 @@ function upd(){
  $('v_fweb').textContent=S.web;
  save('gb_set2',S);save('gb_draft2',D);fit();
 }
+function autoA4(){
+ const iv=$('inv');iv.classList.remove('f1','f2','f3','f4');
+ for(let k=1;k<=4&&iv.offsetHeight>1123;k++)iv.classList.add('f'+k);
+}
 function fit(){
+ autoA4();
  const w=$('pb').clientWidth,s=Math.min(1,w/794);
  $('scaler').style.transform='scale('+s+')';
  $('pb').style.height=($('inv').offsetHeight*s)+'px';
@@ -364,7 +373,7 @@ function advance(){
  showToast('নতুন ইনভয়েস প্রস্তুত। পরের নম্বর: '+D.no,true);refreshNo();
 }
 function undoAdv(){if(!snap)return;D=snap.D;S.last=snap.last;snap=null;fillForm();upd();$('toast').classList.remove('show')}
-async function printInv(){await reserveNo();afterP=true;window.print()}
+async function printInv(){await reserveNo();autoA4();afterP=true;window.print()}
 window.addEventListener('afterprint',()=>{if(afterP){afterP=false;advance()}});
 function trimEdges(c){
  const x=c.getContext('2d'),w=c.width,h=c.height;
@@ -377,6 +386,7 @@ async function saveJpg(){
  try{
   await reserveNo();
   if(document.fonts)await document.fonts.ready;
+  autoA4();
   const c0=await html2canvas($('inv'),{scale:2,backgroundColor:'#ffffff',useCORS:true,windowWidth:900,scrollX:0,scrollY:0,onclone:d=>{const iv=d.getElementById('inv');d.body.innerHTML='';d.body.style.cssText='margin:0;padding:0;background:#fff';iv.style.margin='0';d.body.appendChild(iv)}});
   const c=trimEdges(c0);
   c.toBlob(b=>{const a=document.createElement('a');const nm=(D.name||'customer').replace(/[^\w\u0980-\u09FF]+/g,'_');
@@ -385,6 +395,7 @@ async function saveJpg(){
  }catch(e){btn.textContent='JPG সেভ';alert('JPG বানানো যায়নি। ইন্টারনেট চালু আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।')}
 }
 fillForm();upd();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>upd());
 refreshNo();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNo()});
 $('sync_st').textContent=SYNC?'অনলাইন নম্বর সিঙ্ক: চালু (সব ডিভাইসে একই ধারার নম্বর)':'অনলাইন নম্বর সিঙ্ক: বন্ধ (এই ডিভাইসের নিজস্ব নম্বর চলছে)';
 </script>

@@ -323,7 +323,7 @@ function upd(){
  D.items.forEach(it=>{const p=parseFloat(it.p)||0,q=parseFloat(it.q)||0;if(!it.d&&!p)return;n++;const t=p*q;sub+=t;
   const kg=it.u==='kg';rows+=`<tr><td>${n}</td><td>${esc(it.d)}</td><td>${money(p)}${kg?'<small style="color:#6b8271;font-size:10px"> /KG</small>':''}</td><td>${q}${kg?' KG':''}</td><td>${money(t)}</td></tr>`});
  $('v_rows').innerHTML=rows;
- const dv=parseFloat(D.disc)||0,isPct=D.dtype==='pct',disc=isPct?sub*Math.min(dv,100)/100:Math.min(dv,sub),ship=parseFloat(D.ship)||0,tr=parseFloat(S.tax)||0;
+ const dv=parseFloat(D.disc)||0,isPct=D.dtype==='pct',disc=Math.floor((isPct?sub*Math.min(dv,100)/100:Math.min(dv,sub))+0.5+1e-9),ship=parseFloat(D.ship)||0,tr=parseFloat(S.tax)||0;
  const tax=(sub-disc)*tr/100,total=sub-disc+tax+ship,isPaid=D.status==='paid';
  const adv=isPaid?0:Math.min(parseFloat(D.paid)||0,total),paid=isPaid?total:adv,due=total-paid;
  let h=`<div><span>Sub Total:</span><span>${money(sub)}</span></div>`;

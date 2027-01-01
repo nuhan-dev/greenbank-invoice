@@ -118,10 +118,22 @@ textarea{resize:vertical;min-height:60px}
 #inv.f2 .tb td{padding-top:5px;padding-bottom:5px}#inv.f2 .tb th{padding-top:8px;padding-bottom:8px}#inv.f2 .tb table{font-size:12px}
 #inv.f3 .tb td{padding-top:4px;padding-bottom:4px}#inv.f3 .tb th{padding-top:7px;padding-bottom:7px;font-size:11px}#inv.f3 .tb table{font-size:11.5px}#inv.f3 .bt .l #v_terms{font-size:10.5px;line-height:1.4}
 #inv.f4 .tb td{padding-top:3px;padding-bottom:3px}#inv.f4 .tb table{font-size:11px}#inv.f4 .bt{padding-top:12px}#inv.f4 .bt .l .bx{margin-bottom:7px}#inv.f4 .bt .l #v_terms{font-size:10px;line-height:1.35}
+.banner{position:relative;overflow:hidden}
+.banner img{display:block;width:100%;height:auto;position:relative}
+#set{scroll-margin-top:70px}
+@media screen and (min-width:1000px){
+ .wrap{max-width:1600px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start;padding:14px}
+ .form,.side{min-width:0}
+ .side{position:sticky;top:72px;max-height:calc(100vh - 160px);overflow-y:auto;scrollbar-gutter:stable;border-radius:12px}
+ .bar{justify-content:center}
+ .bar button{flex:0 1 240px}
+}
 @media print{
+ .banner{display:none!important}
+ .wrap{display:block}
  @page{size:A4;margin:0}
  body{background:#fff;padding:0}
- .top,.wrap>.card,.bar,.toast,.hide-print{display:none!important}
+ .top,.form,.bar,.toast,.hide-print{display:none!important}
  .wrap{padding:0;max-width:none}
  .prevbox{overflow:visible;background:none;border-radius:0}
  #scaler{transform:none!important;width:794px}
@@ -130,9 +142,11 @@ textarea{resize:vertical;min-height:60px}
 </style>
 </head>
 <body>
+<div class="banner"><img id="v_banner" alt="GreenBank Indoor Plant Nursery"></div>
 <div class="top"><h1 id="appname">ইনভয়েস মেকার</h1><button id="sync_pill" class="pill off" onclick="syncNow()">সিঙ্ক বন্ধ</button><button onclick="toggleSet()">⚙ সেটিংস</button></div>
 
 <div class="wrap">
+<div class="form">
 
 <div class="card" id="set">
  <h2>ব্যবসার তথ্য ও সাজসজ্জা</h2>
@@ -166,6 +180,9 @@ textarea{resize:vertical;min-height:60px}
   <label>পেমেন্ট লোগো বদলাতে চাইলে (ঐচ্ছিক)</label>
  <div class="g2"><div><label>bKash</label><input type="file" accept="image/*" id="pm_bkash"></div><div><label>Nagad</label><input type="file" accept="image/*" id="pm_nagad"></div><div><label>Rocket</label><input type="file" accept="image/*" id="pm_rocket"></div></div>
  <button onclick="S.pm={};upd()" style="margin-top:6px;background:#eef5ef;color:#053b23;border:0;border-radius:8px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:12px">পেমেন্ট লোগো মুছে আগের অবস্থায়</button>
+ <label>উপরের ব্যানার বদলান (মাপ: 1920 × 200 পিক্সেল)</label><input id="s_banner" type="file" accept="image/*">
+ <p class="hint">ব্যানার শুধু স্ক্রিনে দেখা যায়, প্রিন্ট বা JPG-তে আসে না। এখান থেকে বদলালে শুধু এই ডিভাইসে বদলাবে।</p>
+ <button onclick="S.banner='';upd()" style="margin-top:6px;background:#eef5ef;color:#053b23;border:0;border-radius:8px;padding:8px 12px;font-family:inherit;font-weight:600;font-size:12px">আগের ব্যানারে ফিরুন</button>
  <label>ব্যবসার লোগো বদলান</label><input id="s_logo" type="file" accept="image/*">
  <p class="hint">লোগো বদলালে আগেরটা আর থাকবে না। ছবি PNG হলে ভালো।</p>
  <div style="display:flex;gap:8px;margin-top:12px">
@@ -207,7 +224,9 @@ textarea{resize:vertical;min-height:60px}
  <p class="hint">Paid বেছে নিলে ইনভয়েসে PAID সিল বসবে। Unpaid হলে UNPAID সিল থাকবে। অগ্রিম দিলে মাধ্যমসহ দেখাবে ও বাকি হিসাব হবে।</p>
 </div>
 
-<div class="prevbox" id="pb"><div id="scaler">
+</div>
+
+<div class="side"><div class="prevbox" id="pb"><div id="scaler">
 <div id="inv">
  <div class="ih">
   <svg class="deco" width="360" height="176" viewBox="0 0 360 176" fill="none" stroke="#a7d800" stroke-opacity=".28" stroke-width="1.6"><path d="M360 6C290 10 232 52 214 128 288 126 346 84 360 6Z"/><path d="M360 6C312 50 262 92 214 128"/><path d="M296 -4C246 8 206 44 196 96 246 92 286 52 296 -4Z"/><path d="M296 -4C262 30 226 62 196 96"/><circle cx="330" cy="150" r="46" stroke-opacity=".14"/></svg>
@@ -233,7 +252,7 @@ textarea{resize:vertical;min-height:60px}
  <div class="sp"></div>
  <div class="ft"><span id="v_thanks"></span><br><b id="v_fweb"></b></div>
 </div>
-</div></div>
+</div></div></div>
 </div>
 
 <div class="toast" id="toast"><span id="toast_t"></span><button onclick="undoAdv()">ফেরত আনুন</button></div>
@@ -313,12 +332,13 @@ function badge(m){
  return `<img class="bdi" style="height:${H[m]||34}px" src="${(S.pm&&S.pm[m])||PML[m]}">`}
 $('s_signimg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.signimg=c.toDataURL('image/png');upd()};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
 $('s_courimg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.courimg=c.toDataURL('image/png');upd()};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+$('s_banner').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1920/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S.banner=c.toDataURL('image/jpeg',.86);upd()};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
 $('s_logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.logo=r.result;upd()};r.readAsDataURL(f)});
 
 function upd(){
  const inv=$('inv');const p2=mix(S.c1,.12);inv.style.setProperty('--p',S.c1);inv.style.setProperty('--p2',p2);inv.style.setProperty('--a',S.c2);inv.style.setProperty('--tint',mix(S.c2,.88));
  inv.querySelectorAll('[data-f]').forEach(e=>e.setAttribute('fill',{a:S.c2,p:S.c1,p2:p2}[e.dataset.f]));
- $('v_logo').src=S.logo;
+ $('v_logo').src=S.logo;{const bn=S.banner||'banner.jpg';if($('v_banner').getAttribute('src')!==bn)$('v_banner').src=bn}
  $('v_addr').textContent=S.addr;$('v_pin').style.display=S.addr?'':'none';$('v_ph').innerHTML=S.phone?'<em>Phone</em>'+esc(S.phone):'';$('v_em').innerHTML=S.email?'<em>Email</em>'+esc(S.email):'';
  $('v_name').textContent=D.name;$('v_cphone').textContent=D.phone;$('v_caddr').textContent=D.addr;
  $('v_no').textContent=D.no;$('v_date').textContent=D.dmode==='custom'?D.dtext:fdate(today());
@@ -362,7 +382,7 @@ function fit(){
  $('pb').style.height=($('inv').offsetHeight*s)+'px';
 }
 window.addEventListener('resize',fit);
-function toggleSet(){$('set').classList.toggle('open');if($('set').classList.contains('open'))window.scrollTo({top:0,behavior:'smooth'})}
+function toggleSet(){$('set').classList.toggle('open');if($('set').classList.contains('open'))$('set').scrollIntoView({behavior:'smooth'})}
 function newInv(){if(!confirm('নতুন ইনভয়েস শুরু করবেন? বর্তমান লেখা মুছে যাবে।'))return;const m=String(D.no).match(/(\d+)\D*$/);if(m)S.last=m[1];D=blank();fillForm();upd();window.scrollTo({top:0,behavior:'smooth'})}
 function resetAll(){if(!confirm('সব সেটিংস প্রথম অবস্থায় ফিরবে। নিশ্চিত?'))return;localStorage.removeItem('gb_set2');localStorage.removeItem('gb_draft2');location.reload()}
 var snap=null,toastT,afterP=false;

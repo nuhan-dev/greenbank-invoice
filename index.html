@@ -27,7 +27,7 @@ input:focus,textarea:focus{outline:none;border-color:#7cb518}
 textarea{resize:vertical;min-height:60px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .item{background:#f3f9f1;border-radius:12px;padding:10px;margin-bottom:8px;position:relative}
-.item .g3{display:grid;grid-template-columns:.8fr .65fr minmax(152px,1.5fr) .8fr;gap:6px;align-items:end}.item .g3 input,.item .g3 select{padding-left:7px;padding-right:5px;height:42px}.item .g3 label{font-size:11px;white-space:nowrap}.item .g3>div{min-width:0}.dx{display:flex;gap:6px}.item .g3 .dx input{flex:1;min-width:0;width:0}.dx .seg{width:96px;flex:none}.dx .seg button{padding:8px;height:42px}@media screen and (max-width:560px){.item .g3{grid-template-columns:1fr 1fr}}
+.item .g3{display:grid;grid-template-columns:.8fr .65fr 1.4fr .8fr;gap:6px;align-items:end}.item .g3 input,.item .g3 select{padding-left:7px;padding-right:5px;height:42px}.item .g3 label{font-size:11px;white-space:nowrap}.item .g3>div{min-width:0}.dx{display:flex;gap:6px}.item .g3 .dx input{flex:1;min-width:0;width:0}.item .g3 .dx select{width:62px;flex:none;padding:0 4px}#c_dtype{width:72px;flex:none}@media screen and (max-width:560px){.item .g3{grid-template-columns:1fr 1fr}}
 .item .del{position:absolute;top:6px;right:6px;background:#fde8e8;color:#c0392b;border:0;border-radius:8px;width:28px;height:28px;font-size:16px}
 .add{width:100%;background:#e6f4d3;color:#053b23;border:1.5px dashed #7cb518;border-radius:12px;padding:11px;font-weight:600;font-size:14px;font-family:inherit}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 12px;display:flex;gap:10px;box-shadow:0 -3px 14px rgba(0,0,0,.12);z-index:20}
@@ -35,7 +35,7 @@ textarea{resize:vertical;min-height:60px}
 .b1{background:#053b23;color:#fff}.b2{background:#a7d800;color:#053b23}.b3{background:#e8f0ea;color:#053b23}
 #set{display:none}
 .seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid #cfe0d2;background:#fafdfa;border-radius:10px;padding:10px;font-weight:600;font-size:14px;font-family:inherit;color:#4b6455}
-.seg button.on{background:#053b23;color:#fff;border-color:#053b23}.seg button.on.un{background:#c0392b;border-color:#c0392b}
+.seg button.on{background:#053b23;color:#fff;border-color:#053b23}.seg button:focus-visible,.dx select:focus-visible,#c_dtype:focus-visible{outline:3px solid #7cb518;outline-offset:2px}.seg button.on.un{background:#c0392b;border-color:#c0392b}
 #set.open{display:block}
 .hint{font-size:11px;color:#6b8271;margin-top:4px}
 .prevbox{overflow:hidden;border-radius:12px;background:#dfe9e2}
@@ -208,7 +208,7 @@ textarea{resize:vertical;min-height:60px}
  <div id="items"></div>
  <button class="add" onclick="addItem()">+ নতুন পণ্য যোগ করুন</button>
  <div class="g2" style="margin-top:6px">
-  <div id="f_disc"><label>ডিসকাউন্ট</label><div style="display:flex;gap:6px"><input id="c_disc" type="number" min="0" step="any" style="flex:1;min-width:0"><div class="seg" style="width:96px"><button id="dt_tk" onclick="setDt('tk')" style="padding:8px">৳</button><button id="dt_pct" onclick="setDt('pct')" style="padding:8px">%</button></div></div></div>
+  <div id="f_disc"><label>ডিসকাউন্ট</label><div style="display:flex;gap:6px"><input id="c_disc" type="number" min="0" step="any" style="flex:1;min-width:0"><select id="c_dtype" aria-label="ডিসকাউন্টের ধরন"><option value="pct">%</option><option value="tk">৳</option></select></div></div>
   <div><label>ডেলিভারি চার্জ</label><input id="c_ship" type="number" min="0"></div>
  </div>
 </div>
@@ -295,7 +295,7 @@ const SK=['addr','phone','email','web','thanks','terms','pay','cur','tax','sign'
 function inc(l){const d=String(l||'').replace(/\D/g,'')||'0',n=parseInt(d,10)+1;return String(n).padStart(Math.max(4,String(n).length),'0')}
 function nextNo(){return S.pre+inc(S.last)}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function blank(){return{name:'',phone:'',addr:'',date:today(),no:nextNo(),disc:'',dtype:'tk',ship:'',paid:'',dmode:'auto',dtext:'',status:'unpaid',method:'cash',bank:'',trx:'',items:[{d:'',p:'',q:'1',u:'pcs'}]}}
+function blank(){return{name:'',phone:'',addr:'',date:today(),no:nextNo(),disc:'',dtype:'pct',ship:'',paid:'',dmode:'auto',dtext:'',status:'unpaid',method:'cash',bank:'',trx:'',items:[{d:'',p:'',q:'1',u:'pcs'}]}}
 D=Object.assign(blank(),D||{});if(!S.pm)S.pm={};if(S.tv!==8){S.terms=DEF.terms;S.tv=8}if(S.cv!==2){S.courimg=DEF.courimg;S.cv=2}if(S.sv!==2){S.signimg=DEF.signimg;S.signname=DEF.signname;S.sv=2}
 function mix(h,t){const n=parseInt(h.slice(1),16);const r=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*t));return'#'+r.map(v=>v.toString(16).padStart(2,'0')).join('')}
 
@@ -303,16 +303,17 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const money=n=>S.cur+' '+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
 const fdate=s=>{if(!s)return'';const [y,m,d]=s.split('-');return parseInt(d)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+y};
 
-const blankItem=()=>({d:'',p:'',q:'1',u:'pcs',x:'',xt:'tk'});
+const blankItem=()=>({d:'',p:'',q:'1',u:'pcs',x:'',xt:'pct'});
 const filled=it=>String(it.d).trim()!==''&&String(it.p)!=='';
 const itemHTML=(it,i)=>`<div class="item"><button class="del" onclick="delItem(${i})">×</button>
  <label>পণ্যের নাম</label><input value="${esc(it.d)}" oninput="D.items[${i}].d=this.value;upd();autoRow()">
  <div class="g3"><div><label>দাম</label><input type="number" min="0" value="${esc(it.p)}" oninput="D.items[${i}].p=this.value;upd();autoRow()"></div>
  <div><label>পরিমাণ</label><input type="number" min="0" step="any" value="${esc(it.q)}" oninput="D.items[${i}].q=this.value;upd()"></div>
-  <div><label>ডিসকাউন্ট</label><div class="dx"><input value="${esc(it.x||'')}" inputmode="decimal" autocomplete="off" oninput="D.items[${i}].x=this.value;upd()"><div class="seg"><button type="button" class="${it.xt==='pct'?'':'on'}" onclick="setXt(${i},'tk',this)">৳</button><button type="button" class="${it.xt==='pct'?'on':''}" onclick="setXt(${i},'pct',this)">%</button></div></div></div>
+  <div><label>ডিসকাউন্ট</label><div class="dx"><input value="${esc(it.x||'')}" inputmode="decimal" autocomplete="off" oninput="D.items[${i}].x=this.value;this.nextElementSibling.style.display=this.value?'':'none';upd()"><select style="display:${it.x?'':'none'}" aria-label="ডিসকাউন্টের ধরন" onchange="D.items[${i}].xt=this.value;upd()"><option value="pct"${it.xt==='tk'?'':' selected'}>%</option><option value="tk"${it.xt==='tk'?' selected':''}>৳</option></select></div></div>
   <div><label>একক</label><select onchange="D.items[${i}].u=this.value;upd()"><option value="pcs"${it.u==='kg'?'':' selected'}>পিস</option><option value="kg"${it.u==='kg'?' selected':''}>কেজি</option></select></div></div></div>`;
 function renderItems(){
  if(!D.items.length||filled(D.items[D.items.length-1]))D.items.push(blankItem());
+ D.items.forEach(it=>{if(!it.x)it.xt='pct'});
  $('items').innerHTML=D.items.map(itemHTML).join('');
 }
 // শেষ ঘরে নাম ও দাম লেখা হলে নিচে নতুন খালি ঘর যোগ হয় (ফোকাস নড়ে না)
@@ -323,17 +324,25 @@ function autoRow(){
 }
 function addItem(){const l=D.items[D.items.length-1];if(l.d||l.p){D.items.push(blankItem());renderItems();upd()}const a=$('items').querySelectorAll('.item');a[a.length-1].querySelector('input').focus()}
 function delItem(i){D.items.splice(i,1);renderItems();upd()}
-function setXt(i,m,b){D.items[i].xt=m;b.parentNode.querySelectorAll('button').forEach(e=>e.classList.toggle('on',e===b));upd()}
 // আইটেমের ডিসকাউন্ট: ৳ বা % বোতাম অনুযায়ী
 function itemDisc(x,t,m){
  const v=String(x||'').replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)),n=parseFloat(v)||0;
  return Math.max(0,Math.min(m==='pct'||v.includes('%')?t*n/100:n,t));
 }
+// ডিসকাউন্টের ড্রপডাউনে স্পেস চাপলে % ও ৳ বদলায়
+document.addEventListener('keydown',e=>{
+ const el=e.target;
+ if(e.key!==' '||el.tagName!=='SELECT'||el.getAttribute('aria-label')!=='ডিসকাউন্টের ধরন')return;
+ e.preventDefault();
+ el.selectedIndex=1-el.selectedIndex;
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+ el.dispatchEvent(new Event('change',{bubbles:true}));
+});
 // অ্যারো কী দিয়ে এক ঘর থেকে আরেক ঘরে যাওয়া
 document.addEventListener('keydown',e=>{
  const el=e.target,k=e.key;
  if(!/^Arrow/.test(k)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;
- const Q='input:not([type=file]):not([type=color]):not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea';
+ const Q='input:not([type=file]):not([type=color]):not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea,.seg button';
  if(!el.matches||!el.matches(Q))return;
  const side=k==='ArrowLeft'||k==='ArrowRight',fwd=k==='ArrowRight'||k==='ArrowDown';
  const text=el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&el.selectionStart!==null);
@@ -356,6 +365,7 @@ document.addEventListener('keydown',e=>{
 });
 
 function fillForm(){
+ if(!D.disc)D.dtype='pct';
  SK.forEach(k=>$('s_'+k).value=S[k]);
  $('c_name').value=D.name;$('c_phone').value=D.phone;$('c_addr').value=D.addr;$('c_dtext').value=D.dtext||'';$('c_no').value=D.no;
  $('c_method').value=D.method;$('c_bank').value=D.bank;$('c_trx').value=D.trx;$('c_disc').value=D.disc;$('c_ship').value=D.ship;$('c_paid').value=D.paid;renderItems();
@@ -365,7 +375,7 @@ SK.forEach(k=>$('s_'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k===
 $('c_method').addEventListener('change',e=>{D.method=e.target.value;upd()});
 ['bkash','nagad','rocket'].forEach(k=>$('pm_'+k).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.pm[k]=r.result;upd()};r.readAsDataURL(f)}));
 function setDm(m){D.dmode=m;if(m==='custom'&&!D.dtext){D.dtext=fdate(today());$('c_dtext').value=D.dtext}upd()}
-function setDt(t){D.dtype=t;upd()}
+$('c_dtype').addEventListener('change',e=>{D.dtype=e.target.value;upd()});
 function setStatus(v){D.status=v;upd()}
 function badge(m){
  if(m==='bank')return `<b style="font-size:14px;color:#16281d">${esc(D.bank)||'Bank'}</b>`;
@@ -403,7 +413,7 @@ function upd(){
  if(isPaid)h+=`<div class="pd"><span>Paid:</span><span>${money(total)}</span></div>`;
  else{if(adv)h+=`<div class="pd"><span>Advance Paid:</span><span>${money(adv)}</span></div>`;h+=`<div class="due"><span>Amount Due:</span><span>${money(due)}</span></div>`}
  $('v_tot').innerHTML=h;
- $('dt_tk').classList.toggle('on',!isPct);$('dt_pct').classList.toggle('on',isPct);$('st_paid').classList.toggle('on',isPaid);$('st_unpaid').classList.toggle('on',!isPaid);
+ $('c_dtype').value=isPct?'pct':'tk';$('c_dtype').style.display=D.disc?'':'none';$('st_paid').classList.toggle('on',isPaid);$('st_unpaid').classList.toggle('on',!isPaid);
  $('f_adv').style.display=isPaid?'none':'';$('f_bank').style.display=D.method==='bank'?'':'none';
  const ch=$('v_chip');ch.textContent=isPaid?'PAID':'UNPAID';ch.className='chip'+(isPaid?'':' un');
  $('v_seal').innerHTML=isPaid?`<img class="stamp" style="width:200px;transform:rotate(-6deg)" src="${STAMP.paid}">`:`<img class="stamp" style="width:125px" src="${STAMP.un}">`;

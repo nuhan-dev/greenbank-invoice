@@ -139,6 +139,11 @@ textarea{resize:vertical;min-height:60px}
  #scaler{transform:none!important;width:794px}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.nolock{display:flex;gap:8px}.nolock input{flex:1;min-width:0}
+.nolock input[readonly]{background:#eef3ef;color:#5d7265;border-style:dashed;cursor:default}
+.nolock button{width:46px;flex:none;border:0;border-radius:10px;background:#053b23;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nolock button.on{background:#7cb518}
+.nolock svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -200,7 +205,7 @@ textarea{resize:vertical;min-height:60px}
  </div>
  <div id="f_dt"><label>তারিখ লিখুন</label><input id="c_dtext"></div>
  <label>ঠিকানা</label><input id="c_addr">
- <label>ইনভয়েস নম্বর</label><input id="c_no">
+ <label>ইনভয়েস নম্বর</label><div class="nolock"><input id="c_no" readonly><button type="button" id="no_edit" aria-label="নম্বর এডিট করুন"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg></button></div>
 </div>
 
 <div class="card">
@@ -371,6 +376,12 @@ function fillForm(){
  $('c_method').value=D.method;$('c_bank').value=D.bank;$('c_trx').value=D.trx;$('c_disc').value=D.disc;$('c_ship').value=D.ship;$('c_paid').value=D.paid;renderItems();
 }
 ['name','phone','addr','no','dtext','disc','ship','paid','bank','trx'].forEach(k=>$('c_'+k).addEventListener('input',e=>{D[k]=e.target.value;upd()}));
+(()=>{const f=$('c_no'),b=$('no_edit'),pen=b.innerHTML,ok='<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+const set=on=>{f.readOnly=!on;b.classList.toggle('on',on);b.innerHTML=on?ok:pen;b.setAttribute('aria-label',on?'নম্বর লক করুন':'নম্বর এডিট করুন')};
+b.addEventListener('pointerdown',e=>e.preventDefault());
+b.addEventListener('click',()=>{if(f.readOnly){set(true);f.focus();f.select()}else f.blur()});
+f.addEventListener('blur',()=>{if(f.readOnly)return;if(!f.value.trim()){D.no=nextNo();f.value=D.no;upd()}set(false)});
+f.addEventListener('keydown',e=>{if(e.key==='Enter')setTimeout(()=>f.blur())})})();
 SK.forEach(k=>$('s_'+k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='pre'||k==='last'){D.no=nextNo();$('c_no').value=D.no}upd()}));
 $('c_method').addEventListener('change',e=>{D.method=e.target.value;upd()});
 ['bkash','nagad','rocket'].forEach(k=>$('pm_'+k).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.pm[k]=r.result;upd()};r.readAsDataURL(f)}));
